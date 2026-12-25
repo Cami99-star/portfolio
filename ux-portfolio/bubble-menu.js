@@ -20,6 +20,19 @@
 
  .site-logo{position:fixed;left:32px;top:18px;width:64px;height:48px;z-index:91;display:flex;align-items:center;justify-content:center;border-radius:5px}.site-logo img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.site-logo:hover img,.site-logo:focus-visible img{transform:scale(1.25)}.site-logo:focus-visible{outline:2px solid #8efff7;outline-offset:5px}.nav-contact-panel .nav-contact-icon{background:#fff;color:#000}.nav-contact-panel .nav-contact-icon:hover{background:#fff;color:#000}
  @media(max-width:700px){.site-logo{left:16px;top:18px;width:42px;height:33px}}
+ @media(max-width:370px){
+   .site-logo{left:4px;width:34px}
+   .bubble-nav{width:336px;--bubble-step:82px}
+   .bubble-nav .bubble-nav-item{padding-inline:6px}
+   .bubble-nav-lens{width:114px;left:-12px}
+   .theme-toggle{right:4px}
+ }
+ @media(prefers-reduced-motion:reduce){
+   .bubble-nav .bubble-nav-item:is(:hover,:focus-visible),
+   .bubble-nav-item:is(:hover,:focus-visible) .bubble-nav-item-label,
+   .site-logo:is(:hover,:focus-visible) img,.nav-contact-icon:is(:hover,:focus-visible){transform:none}
+   .site-logo img{transition:none}
+ }
  `;document.head.appendChild(style);
  const logo=document.createElement('a');logo.className='site-logo';logo.href=base.href;logo.setAttribute('aria-label','Cami Fang home');const logoImage=document.createElement('img');logoImage.src=new URL('assets/cami-logo.png',base).href;logoImage.alt='Cami Fang';logo.appendChild(logoImage);document.body.appendChild(logo);
  const nav=document.createElement('nav');nav.className='bubble-nav';nav.setAttribute('aria-label','Main navigation');

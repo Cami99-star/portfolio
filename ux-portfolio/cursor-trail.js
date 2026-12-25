@@ -63,7 +63,7 @@
     document.documentElement.classList.remove('glass-cursor-active');
   }
   document.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse' || !finePointer.matches) { hide(); return; }
+    if (reducedMotion.matches || event.pointerType !== 'mouse' || !finePointer.matches) { hide(); return; }
     x = event.clientX; y = event.clientY;
     update(event.target);
     visible = true;
@@ -90,4 +90,5 @@
   document.addEventListener('close', () => { if (visible) update(document.elementFromPoint(x, y)); }, true);
   window.addEventListener('blur', hide);
   finePointer.addEventListener('change', hide);
+  reducedMotion.addEventListener('change', hide);
 })();
